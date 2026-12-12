@@ -26,7 +26,7 @@ jobs:
       - name: Collect the static files
         run: |
           mkdir -p public
-          cp -r index.html style.css src assets vendor LICENSE public/
+          cp -r index.html style.css manifest.webmanifest sw.js src assets vendor LICENSE public/
           touch public/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

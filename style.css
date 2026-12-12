@@ -152,12 +152,18 @@ textarea.code { width: 100%; font-size: 9px; resize: none; word-break: break-all
 .tbtn.tackle { right: 92px; bottom: 6px; width: 70px; height: 70px; background: #2f7ad8; }
 .tbtn.swap { right: 30px; bottom: 96px; width: 52px; height: 52px; background: #5a3a70; font-size: 10px; }
 
-/* portrait phones */
-#rotate { display: none; position: fixed; inset: 0; background: #0a0610; color: var(--gold); flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-family: var(--mono); text-align: center; z-index: 10; }
-#rotate .ta { font-family: "Noto Sans Tamil", var(--mono); color: var(--ink); }
-#rotate .phone { width: 40px; height: 70px; border: 3px solid var(--gold); border-radius: 6px; animation: tilt 1.6s ease-in-out infinite; }
+/* phones: landscape + full screen only (see gate in main.js) */
+#gate { position: fixed; inset: 0; background: #0a0610; color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: var(--mono); text-align: center; z-index: 10; padding: 16px; }
+#gate[hidden] { display: none; }
+#gate p { margin: 0; }
+#gate .ta { font-family: "Noto Sans Tamil", var(--mono); color: var(--ink); }
+#gate .phone { width: 40px; height: 70px; border: 3px solid var(--gold); border-radius: 6px; animation: tilt 1.6s ease-in-out infinite; }
+#gate .g-go { font-size: 16px; padding: 12px 18px; margin-top: 6px; }
 @keyframes tilt { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
-body.is-touch.in-game.portrait #rotate { display: flex; }
+body[data-gate="rotate"] .g-fs, body[data-gate="fs"] .g-rotate, body[data-gate="fs"] .phone { display: none; }
+body:not(.can-fs) .g-go { display: none; }
+.menu .install { background: #3fa34d; color: #fff; box-shadow: inset -2px -2px 0 #22652b, inset 2px 2px 0 #8fe39a, 0 0 0 2px #000; }
+.iosicon { display: inline-block; border: 1px solid var(--gold); padding: 0 3px; color: var(--gold); }
 body.portrait .lobbygrid { grid-template-columns: 1fr; }
 body.portrait .replywrap { grid-template-columns: 1fr; justify-items: center; }
 body.portrait .title, body.portrait .join, body.portrait .lobby, body.portrait .howto { width: 100%; }

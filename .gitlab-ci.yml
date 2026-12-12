@@ -4,7 +4,7 @@ pages:
   image: alpine:latest
   script:
     - mkdir -p public
-    - cp -r index.html style.css src assets vendor LICENSE public/
+    - cp -r index.html style.css manifest.webmanifest sw.js src assets vendor LICENSE public/
   artifacts:
     paths:
       - public

@@ -1,7 +1,8 @@
 # Sadugudu · சடுகுடு 🤼🌴🪔
 
 ### ▶ [Play now: mcmrobin.github.io/kabaddi](https://mcmrobin.github.io/kabaddi/)
-Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch controls appear on screen).
+Works in any modern browser on PC, Mac and phones. On a phone it plays in landscape and full screen, with touch controls on screen.
+Tap **⬇ INSTALL GAME** in the menu to add it to your home screen: it then opens full screen and solo play works offline.
 
 A pixel-art **village Kabaddi** game with a Tamil nostalgic theme: an evening match on a red-earth maidhanam,
 lime-powder court lines, a temple wall with red and white stripes, a gopuram and palmyra palms against the dusk,
@@ -49,7 +50,7 @@ A [`.gitlab-ci.yml`](.gitlab-ci.yml) does the same on GitLab Pages (`https://<yo
 | Tackle / grab the raider | X (or K, Enter) | **TACKLE** |
 | Swap to another teammate | Q (or Tab, E) | **SWAP** |
 | Pause / menu | P / Esc | ❚❚ |
-| Mute · Fullscreen | M · F | ♪ · ⛶ |
+| Mute · Fullscreen | M · F | ♪ · (always full screen) |
 
 **Rules** (simplified from standard Kabaddi):
 
@@ -82,6 +83,15 @@ devices must swap their connection details once, in both directions. The invite 
 What stays on your network: the game uses **no STUN or TURN servers**, so it only ever offers local network addresses.
 Game traffic goes straight between the devices over the Wi-Fi. Internet play is not supported (on purpose, for now).
 
+**Phones: landscape and full screen**
+
+On a phone or tablet the game only runs in landscape: hold it upright and a **rotate** screen covers the game
+(a solo match pauses). In landscape it asks for one tap to go **full screen** and locks the screen sideways
+(browsers only allow full screen after a tap). Leaving full screen brings the tap screen back.
+The installed app always opens full screen. iPhone Safari has no full-screen mode for web pages,
+so there the game asks you to rotate and offers **Add to Home Screen** for full screen.
+Browsers that refuse full screen (some apps open links in their own small browser) still let you play.
+
 **Troubleshooting**
 
 * *Stuck on "Connecting…"*: both devices must be on the same Wi-Fi. Guest networks and some office or hotel Wi-Fi block
@@ -93,11 +103,14 @@ Game traffic goes straight between the devices over the Wi-Fi. Internet play is 
 
 ```text
 kabaddi/
-├── index.html              # stage, UI layer, portrait-phone prompt
+├── index.html              # stage, UI layer, rotate / full-screen gate for phones
 ├── style.css               # pixel UI, lobby, touch controls
+├── manifest.webmanifest    # install as an app: full screen, landscape, icons
+├── sw.js                   # service worker: latest version online, cached copy offline
 ├── .github/workflows/      # GitHub Pages deploy (pages.yml)
 ├── .gitlab-ci.yml          # GitLab Pages deploy (copies files into public/)
 ├── assets/fonts/           # Noto Sans Tamil (Tamil subset) + OFL licence
+├── assets/icons/           # app icons (home screen, install)
 ├── vendor/                 # qrcode-generator (MIT), jsQR (Apache-2.0)
 ├── tools/sim.mjs           # node tools/sim.mjs: computer-vs-computer balance check
 └── src/

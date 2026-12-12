@@ -72,6 +72,67 @@ function fit() {
 addEventListener('resize', fit);
 fit();
 
+// ── phones: landscape and full screen only ─────────────────────────────────
+// A touch device in portrait sees "rotate"; in landscape but not full screen it sees one big
+// button (browsers only allow full screen from a tap). The installed app counts as full screen.
+// iPhone Safari has no full-screen API, so there only rotation is enforced and installing is offered.
+const gate = document.getElementById('gate');
+const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (fsSupported) document.body.classList.add('can-fs');
+const isStandalone = () => matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone === true;
+const isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || isStandalone();
+let fsRefused = false;   // some in-app browsers (chat apps opening an invite link) refuse full screen: let them play
+
+function updateGate() {
+  if (!isTouch) return;
+  const portrait = innerHeight > innerWidth;
+  const state = portrait ? 'rotate' : (fsSupported && !fsRefused && !isFullscreen()) ? 'fs' : '';
+  document.body.dataset.gate = state;
+  gate.hidden = !state;
+  if (state && app.screen === 'game') togglePause();   // solo pauses; online shows the menu, match runs on
+}
+
+async function goFullscreen() {
+  const r = document.documentElement;
+  const settle = (fn) => Promise.race([new Promise((ok) => ok(fn())).catch(() => {}), new Promise((ok) => setTimeout(ok, 1500))]);   // never hang on a browser that does not answer
+  await settle(() => (r.requestFullscreen ? r.requestFullscreen({ navigationUI: 'hide' }) : r.webkitRequestFullscreen?.()));
+  if (!isFullscreen()) fsRefused = true;
+  await settle(() => screen.orientation?.lock?.('landscape'));
+  updateGate();
+}
+
+document.getElementById('gate-go').addEventListener('click', () => { unlockAudio(); goFullscreen(); });
+for (const ev of ['resize', 'orientationchange']) addEventListener(ev, () => setTimeout(updateGate, 50));
+document.addEventListener('fullscreenchange', updateGate);
+document.addEventListener('webkitfullscreenchange', updateGate);
+updateGate();
+
+// ── install (PWA) ──────────────────────────────────────────────────────────
+let installPrompt = null;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (app.screen === 'title') titleScreen(); });
+addEventListener('appinstalled', () => { installPrompt = null; if (app.screen === 'title') titleScreen(); });
+const canInstall = () => !isStandalone() && (installPrompt || isIOS);
+
+async function installApp() {
+  if (installPrompt) {
+    const p = installPrompt; installPrompt = null;
+    p.prompt();
+    try { await p.userChoice; } catch { /* dismissed */ }
+    if (app.screen === 'title') titleScreen();
+    return;
+  }
+  app.screen = 'install';
+  show(el('div', { class: 'panel small' },
+    el('h2', {}, 'INSTALL SADUGUDU'),
+    el('p', {}, '1. Tap ', el('span', { class: 'iosicon' }, 'Share ⇧'), ' in the browser bar.'),
+    el('p', {}, '2. Choose ', el('b', {}, 'Add to Home Screen'), '.'),
+    el('p', { class: 'dim' }, 'Open Sadugudu from your home screen: it plays full screen, even offline against the computer.'),
+    btn('BACK', titleScreen)));
+}
+
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 // ── screens ────────────────────────────────────────────────────────────────
 function show(...nodes) { ui.replaceChildren(...nodes); }
 
@@ -106,7 +167,8 @@ function titleScreen() {
       btn('▶ PLAY VS COMPUTER', startSolo, 'big'),
       btn('HOST LAN GAME', startHost),
       btn('JOIN LAN GAME', () => joinScreen()),
-      btn('HOW TO PLAY', howTo, 'ghost')),
+      btn('HOW TO PLAY', howTo, 'ghost'),
+      canInstall() ? btn('⬇ INSTALL GAME', installApp, 'install') : null),
     settingsRow(titleScreen),
     el('div', { class: 'foot' }, credit(), el('span', {}, `v${VERSION}`),
       el('button', { class: 'chip', onclick: () => { setMuted(!isMuted()); titleScreen(); } }, isMuted() ? 'SOUND OFF' : 'SOUND ON'))));
@@ -158,8 +220,7 @@ function enterGameUI() {
   renderer.banner = null;
   const bar = el('div', { class: 'gamebar' },
     el('button', { class: 'chip', title: 'Pause / menu', onclick: () => togglePause() }, '❚❚'),
-    el('button', { class: 'chip', title: 'Sound', onclick: (e) => { setMuted(!isMuted()); e.target.textContent = isMuted() ? '♪̸' : '♪'; } }, isMuted() ? '♪̸' : '♪'),
-    isTouch ? el('button', { class: 'chip', title: 'Fullscreen', onclick: toggleFullscreen }, '⛶') : null);
+    el('button', { class: 'chip', title: 'Sound', onclick: (e) => { setMuted(!isMuted()); e.target.textContent = isMuted() ? '♪̸' : '♪'; } }, isMuted() ? '♪̸' : '♪'));
   show(bar);
   if (isTouch) { if (!input.touchEl) input.mountTouch(stage); input.touchEl.hidden = false; }
   document.body.classList.add('in-game');

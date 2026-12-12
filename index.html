@@ -13,6 +13,9 @@
   <link rel="author" href="https://robinsons.page">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239a4f2c'/%3E%3Crect x='7' width='2' height='16' fill='%23f3ecd8'/%3E%3Crect x='3' y='5' width='3' height='6' fill='%23d8402f'/%3E%3Crect x='10' y='5' width='3' height='6' fill='%232f7ad8'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/NotoSansTamil-tamil.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Sadugudu">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,10 +23,12 @@
     <canvas id="game" width="384" height="216" aria-label="Sadugudu game screen"></canvas>
   </main>
   <div id="ui"></div>
-  <div id="rotate" role="alert">
+  <div id="gate" role="alert" hidden>
     <div class="phone" aria-hidden="true"></div>
-    <p>ROTATE TO LANDSCAPE</p>
-    <p class="ta">போனை சாய்ச்சு பிடிங்க!</p>
+    <p class="g-rotate">ROTATE TO LANDSCAPE</p>
+    <p class="g-rotate ta">போனை சாய்ச்சு பிடிங்க!</p>
+    <p class="g-fs">SADUGUDU PLAYS FULL SCREEN</p>
+    <button class="btn big g-go" id="gate-go" type="button">▶ TAP TO PLAY FULL SCREEN</button>
   </div>
   <noscript>Sadugudu needs JavaScript (ES modules). Serve this folder over HTTP, e.g. <code>python3 -m http.server</code>.</noscript>
   <script type="module" src="src/main.js"></script>
