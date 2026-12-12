@@ -1,0 +1,12 @@
+# GitLab Pages: publish the static game as-is (no build step).
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp -r index.html style.css src assets vendor LICENSE public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
