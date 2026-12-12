@@ -1,6 +1,6 @@
 # Sadugudu · சடுகுடு 🤼🌴🪔
 
-### ▶ [Play now: mcmrobin.gitlab.io/kabaddi](https://mcmrobin.gitlab.io/kabaddi/)
+### ▶ [Play now: mcmrobin.github.io/kabaddi](https://mcmrobin.github.io/kabaddi/)
 Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch controls appear on screen).
 
 A pixel-art **village Kabaddi** game with a Tamil nostalgic theme: an evening match on a red-earth maidhanam,
@@ -28,14 +28,17 @@ python3 -m http.server 8000      # then open http://localhost:8000
 npx serve -l 8000 .               # same thing with Node
 ```
 
-> Camera scanning of QR codes needs a secure page: `https://` (GitLab Pages) or `http://localhost`.
+> Camera scanning of QR codes needs a secure page: `https://` (GitHub Pages) or `http://localhost`.
 > When you test from another device against `http://<your-ip>:8000`, use the copy/paste codes instead of the camera.
 
-## 2. Host it on GitLab Pages
+## 2. Host it on GitHub Pages
 
-The repo ships a [`.gitlab-ci.yml`](.gitlab-ci.yml) that copies the static files into `public/`.
-Push to the default branch and GitLab publishes the game at `https://<your-gitlab-username>.gitlab.io/<project>/`.
-Nothing else runs on GitLab: the page is only downloaded from there, the match itself runs between the players' devices.
+The repo ships a workflow, [`.github/workflows/pages.yml`](.github/workflows/pages.yml), that copies the static files into `public/`
+and publishes them. In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**, then push to `main`:
+GitHub publishes the game at `https://<your-github-username>.github.io/<repo>/`.
+Nothing else runs on GitHub: the page is only downloaded from there, the match itself runs between the players' devices.
+
+A [`.gitlab-ci.yml`](.gitlab-ci.yml) does the same on GitLab Pages (`https://<your-gitlab-username>.gitlab.io/<project>/`).
 
 ## 3. How to play
 
@@ -83,7 +86,7 @@ Game traffic goes straight between the devices over the Wi-Fi. Internet play is 
 
 * *Stuck on "Connecting…"*: both devices must be on the same Wi-Fi. Guest networks and some office or hotel Wi-Fi block
   devices from talking to each other ("client isolation"); a phone hotspot works as a fallback.
-* *Camera does not open*: allow camera access, and use the `https://` GitLab Pages address.
+* *Camera does not open*: allow camera access, and use the `https://` GitHub Pages address.
 * *The host reloaded the page*: old invites stop working. Make a new invite.
 
 ## 5. Folder structure
@@ -92,6 +95,7 @@ Game traffic goes straight between the devices over the Wi-Fi. Internet play is 
 kabaddi/
 ├── index.html              # stage, UI layer, portrait-phone prompt
 ├── style.css               # pixel UI, lobby, touch controls
+├── .github/workflows/      # GitHub Pages deploy (pages.yml)
 ├── .gitlab-ci.yml          # GitLab Pages deploy (copies files into public/)
 ├── assets/fonts/           # Noto Sans Tamil (Tamil subset) + OFL licence
 ├── vendor/                 # qrcode-generator (MIT), jsQR (Apache-2.0)

@@ -52,7 +52,7 @@ export function scanQr(host) {
     video.remove();
   };
   const promise = (async () => {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error('No camera access here. Camera scanning needs https:// (GitLab Pages is fine). Paste the code instead.');
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('No camera access here. Camera scanning needs https:// (GitHub Pages is fine). Paste the code instead.');
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
     if (stopped) { stream.getTracks().forEach((t) => t.stop()); throw new Error('cancelled'); }
     video.srcObject = stream;
