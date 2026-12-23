@@ -2,13 +2,31 @@
   "name": "sadugudu",
   "version": "1.0.0",
   "description": "Pixel-art Tamil village Kabaddi. Play the computer or friends on the same Wi-Fi, browser to browser over WebRTC. Static files, no build step, no server.",
-  "author": "Robin (https://robinsons.page)",
-  "homepage": "https://robinsons.page",
+  "author": {
+    "name": "Robin",
+    "url": "https://robinsons.page"
+  },
+  "homepage": "https://mcmrobin.github.io/kabaddi/",
   "type": "module",
   "private": true,
   "scripts": {
     "start": "npx serve -l 8000 .",
     "sim": "node tools/sim.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcmrobin/kabaddi.git"
+  },
+  "bugs": "https://github.com/mcmrobin/kabaddi/issues",
+  "keywords": [
+    "kabaddi",
+    "webrtc",
+    "multiplayer",
+    "lan",
+    "canvas",
+    "pixel-art",
+    "tamil",
+    "game"
+  ]
 }
