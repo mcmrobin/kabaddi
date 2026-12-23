@@ -14,7 +14,30 @@ serial lights, tube lights, the loudspeaker horn and the whole street sitting ar
 * Pure **HTML5 Canvas + vanilla JavaScript ES modules + CSS**. No build step, no dependencies to install.
 * Every sprite, the scene and every sound (whistle, parai drum, crowd, the "ka-ba-di" chant) are generated in code.
 
-**Author:** Robin · [robinsons.page](https://robinsons.page) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)
+Read the story behind it: [The computer in your pocket: do you still need the server?](https://robinsons.page/blog/no-server-webrtc/)
+
+![The same match on two screens: the host's laptop, and a guest's phone with touch controls](docs/screenshots/laptop-and-phone.png)
+
+This is a proof of concept by [Robin](https://robinsons.page): how far WebRTC goes without a game server, and how fast a game comes together with AI-assisted coding.
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [1. Run it locally](#1-run-it-locally)
+- [2. Host it on GitHub Pages](#2-host-it-on-github-pages)
+- [3. How to play](#3-how-to-play)
+- [4. LAN multiplayer: how the connection works](#4-lan-multiplayer-how-the-connection-works)
+- [5. Folder structure](#5-folder-structure)
+- [6. Author](#6-author)
+- [7. Licence, credits and disclaimer](#7-licence-credits-and-disclaimer)
+
+## Screenshots
+
+| Menu | A raid |
+| --- | --- |
+| ![The menu: play the computer, host or join a LAN game, difficulty and match length](docs/screenshots/title.png) | ![A match against the computer: a South Street player starts a raid](docs/screenshots/raid.png) |
+| **Invite a player** | **Lobby** |
+| ![The host's lobby with an invite QR code for a guest to scan](docs/screenshots/invite.png) | ![The lobby with two players connected, one on each side, and the computer filling the other places](docs/screenshots/lobby.png) |
 
 ---
 
@@ -111,6 +134,7 @@ kabaddi/
 ├── .gitlab-ci.yml          # GitLab Pages deploy (copies files into public/)
 ├── assets/fonts/           # Noto Sans Tamil (Tamil subset) + OFL licence
 ├── assets/icons/           # app icons (home screen, install)
+├── docs/screenshots/       # the screenshots in this README
 ├── vendor/                 # qrcode-generator (MIT), jsQR (Apache-2.0)
 ├── tools/sim.mjs           # node tools/sim.mjs: computer-vs-computer balance check
 └── src/
@@ -137,7 +161,11 @@ The host runs the match at 60 steps a second and sends snapshots to the guests 3
 data channel; guests send their controls back. Lobby messages and match events (touches, points, whistles) use a
 reliable channel.
 
-## 6. Licence, credits and disclaimer
+## 6. Author
+
+Built by **Robin** · [robinsons.page](https://robinsons.page) · [Blog post](https://robinsons.page/blog/no-server-webrtc/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
+
+## 7. Licence, credits and disclaimer
 
 * **Code**: MIT, see [`LICENSE`](LICENSE). © 2026 Robin.
 * **Font**: Noto Sans Tamil, SIL Open Font License 1.1, see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
@@ -148,7 +176,3 @@ reliable channel.
 **Disclaimer.** Sadugudu is an unofficial, non-commercial fan project and a love letter to street Kabaddi in Tamil Nadu.
 It is not affiliated with, endorsed by or sponsored by any league, federation, game studio or brand.
 The characters and the village are original. If you think something here should be changed, please open an issue.
-
----
-
-Made by **Robin** · [robinsons.page](https://robinsons.page) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)
