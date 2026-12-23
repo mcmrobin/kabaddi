@@ -14,8 +14,6 @@ serial lights, tube lights, the loudspeaker horn and the whole street sitting ar
 * Pure **HTML5 Canvas + vanilla JavaScript ES modules + CSS**. No build step, no dependencies to install.
 * Every sprite, the scene and every sound (whistle, parai drum, crowd, the "ka-ba-di" chant) are generated in code.
 
-Read the story behind it: [The computer in your pocket: do you still need the server?](https://robinsons.page/blog/no-server-webrtc/)
-
 ![The same match on two screens: the host's laptop, and a guest's phone with touch controls](docs/screenshots/laptop-and-phone.png)
 
 This is a proof of concept by [Robin](https://robinsons.page): how far WebRTC goes without a game server, and how fast a game comes together with AI-assisted coding.
@@ -163,7 +161,7 @@ reliable channel.
 
 ## 6. Author
 
-Built by **Robin** · [robinsons.page](https://robinsons.page) · [Blog post](https://robinsons.page/blog/no-server-webrtc/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
+Built by **Robin** · [robinsons.page](https://robinsons.page) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
 
 ## 7. Licence, credits and disclaimer
 
